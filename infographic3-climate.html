@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Climate Change at a Glance</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f7f4;color:#1a1a18;min-height:100vh;padding:2rem 1rem}
+  .container{max-width:720px;margin:0 auto}
+  .badge{display:inline-block;background:#EAF3DE;color:#3B6D11;font-size:11px;font-weight:500;padding:3px 10px;border-radius:99px;margin-bottom:12px;border:0.5px solid #C0DD97}
+  .title{font-size:28px;font-weight:600;color:#1a1a18;margin-bottom:6px}
+  .subtitle{font-size:15px;color:#6b6b66;margin-bottom:2rem}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.25rem}
+  .tab{padding:7px 18px;border-radius:99px;font-size:13px;cursor:pointer;border:1px solid #d3d1c7;background:#fff;color:#444441;font-family:inherit;transition:all .2s;font-weight:500}
+  .tab:hover{border-color:#888780}
+  .tab.active{background:#1a1a18;color:#fff;border-color:#1a1a18}
+  .chart-area{background:#fff;border-radius:14px;padding:1.5rem;border:1px solid #e8e7e0;margin-bottom:1.25rem;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+  .chart-label{font-size:12px;font-weight:600;color:#888780;margin-bottom:1rem;text-transform:uppercase;letter-spacing:.05em}
+  .bar-chart{display:flex;flex-direction:column;gap:8px}
+  .bar-row{display:flex;align-items:center;gap:12px}
+  .bar-year{font-size:12px;color:#888780;width:38px;flex-shrink:0;text-align:right;font-weight:500}
+  .bar-track{flex:1;background:#f8f7f4;border-radius:6px;overflow:hidden;height:28px;border:1px solid #e8e7e0}
+  .bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding-left:8px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+  .bar-val{font-size:12px;font-weight:600;color:#fff;white-space:nowrap}
+  .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.25rem}
+  @media(max-width:500px){.bottom-grid{grid-template-columns:1fr}}
+  .info-card{background:#fff;border:1px solid #e8e7e0;border-radius:14px;padding:1.25rem;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+  .info-title{font-size:12px;font-weight:600;color:#888780;margin-bottom:14px;text-transform:uppercase;letter-spacing:.06em}
+  .cause-list{display:flex;flex-direction:column;gap:9px}
+  .cause{display:flex;align-items:center;gap:10px;font-size:13px;color:#444441}
+  .cause-bar{height:7px;border-radius:4px;flex-shrink:0}
+  .cause-pct{font-size:12px;color:#888780;margin-left:auto;font-weight:600}
+  .sol-list{display:flex;flex-direction:column;gap:9px}
+  .sol{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:#444441;line-height:1.5}
+  .sol-dot{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px}
+  .ticker{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+  .tick{background:#fff;border-radius:12px;padding:1rem;border:1px solid #e8e7e0;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.03)}
+  .tick-num{font-size:22px;font-weight:700}
+  .tick-lbl{font-size:11px;color:#888780;margin-top:3px}
+</style>
+</head>
+<body>
+<div class="container">
+  <span class="badge">Data Explorer</span>
+  <h1 class="title">Climate change at a glance</h1>
+  <p class="subtitle">Global temperature rise, key causes, and what's being done</p>
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab(0,this)">Temperature rise</button>
+    <button class="tab" onclick="switchTab(1,this)">CO₂ levels</button>
+    <button class="tab" onclick="switchTab(2,this)">Sea level</button>
+  </div>
+  <div class="chart-area">
+    <p class="chart-label" id="clbl">Global temperature anomaly (°C above pre-industrial)</p>
+    <div class="bar-chart" id="bars"></div>
+  </div>
+  <div class="bottom-grid">
+    <div class="info-card">
+      <p class="info-title">Main causes</p>
+      <div class="cause-list">
+        <div class="cause"><div class="cause-bar" style="width:76px;background:#D85A30"></div><span>Energy</span><span class="cause-pct">34%</span></div>
+        <div class="cause"><div class="cause-bar" style="width:54px;background:#E24B4A"></div><span>Agriculture</span><span class="cause-pct">24%</span></div>
+        <div class="cause"><div class="cause-bar" style="width:42px;background:#EF9F27"></div><span>Industry</span><span class="cause-pct">21%</span></div>
+        <div class="cause"><div class="cause-bar" style="width:30px;background:#85B7EB"></div><span>Transport</span><span class="cause-pct">16%</span></div>
+        <div class="cause"><div class="cause-bar" style="width:14px;background:#B4B2A9"></div><span>Other</span><span class="cause-pct">5%</span></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <p class="info-title">Key solutions</p>
+      <div class="sol-list">
+        <div class="sol"><div class="sol-dot" style="background:#EAF3DE;color:#3B6D11"><i class="ti ti-solar-panel" style="font-size:13px"></i></div><span>Shift to renewable energy sources</span></div>
+        <div class="sol"><div class="sol-dot" style="background:#E1F5EE;color:#0F6E56"><i class="ti ti-trees" style="font-size:13px"></i></div><span>Reforestation &amp; natural carbon sinks</span></div>
+        <div class="sol"><div class="sol-dot" style="background:#E6F1FB;color:#185FA5"><i class="ti ti-car" style="font-size:13px"></i></div><span>Electrify transport &amp; reduce emissions</span></div>
+        <div class="sol"><div class="sol-dot" style="background:#EEEDFE;color:#533AB7"><i class="ti ti-building-factory" style="font-size:13px"></i></div><span>Carbon capture &amp; clean industry</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ticker">
+    <div class="tick"><div class="tick-num" style="color:#D85A30">+1.2°C</div><div class="tick-lbl">Warming since 1880</div></div>
+    <div class="tick"><div class="tick-num" style="color:#E24B4A">422ppm</div><div class="tick-lbl">CO₂ in atmosphere</div></div>
+    <div class="tick"><div class="tick-num" style="color:#EF9F27">~21cm</div><div class="tick-lbl">Sea level rise</div></div>
+    <div class="tick"><div class="tick-num" style="color:#185FA5">13%</div><div class="tick-lbl">Arctic ice lost/decade</div></div>
+  </div>
+</div>
+<script>
+const datasets=[
+  {label:'Global temperature anomaly (°C above pre-industrial)',rows:[{y:'1960',v:0.03,max:1.5,txt:'+0.03°C'},{y:'1970',v:0.03,max:1.5,txt:'+0.03°C'},{y:'1980',v:0.27,max:1.5,txt:'+0.27°C'},{y:'1990',v:0.44,max:1.5,txt:'+0.44°C'},{y:'2000',v:0.42,max:1.5,txt:'+0.42°C'},{y:'2010',v:0.72,max:1.5,txt:'+0.72°C'},{y:'2020',v:1.02,max:1.5,txt:'+1.02°C'},{y:'2023',v:1.45,max:1.5,txt:'+1.45°C'}],colorFn:(v)=>v>1?'#D85A30':v>0.5?'#EF9F27':'#85B7EB'},
+  {label:'Atmospheric CO₂ concentration (ppm)',rows:[{y:'1960',v:317,max:430,txt:'317ppm'},{y:'1970',v:325,max:430,txt:'325ppm'},{y:'1980',v:338,max:430,txt:'338ppm'},{y:'1990',v:354,max:430,txt:'354ppm'},{y:'2000',v:369,max:430,txt:'369ppm'},{y:'2010',v:389,max:430,txt:'389ppm'},{y:'2020',v:412,max:430,txt:'412ppm'},{y:'2023',v:422,max:430,txt:'422ppm'}],colorFn:(v)=>v>400?'#E24B4A':v>370?'#EF9F27':'#85B7EB'},
+  {label:'Global mean sea level rise (mm above 1993 baseline)',rows:[{y:'1993',v:0,max:110,txt:'0mm'},{y:'1997',v:10,max:110,txt:'+10mm'},{y:'2001',v:20,max:110,txt:'+20mm'},{y:'2005',v:32,max:110,txt:'+32mm'},{y:'2010',v:48,max:110,txt:'+48mm'},{y:'2015',v:68,max:110,txt:'+68mm'},{y:'2020',v:91,max:110,txt:'+91mm'},{y:'2023',v:101,max:110,txt:'+101mm'}],colorFn:(v,max)=>v/max>0.8?'#185FA5':v/max>0.5?'#378ADD':'#B5D4F4'},
+];
+function renderBars(idx){
+  const ds=datasets[idx];
+  document.getElementById('clbl').textContent=ds.label;
+  const cont=document.getElementById('bars');
+  cont.innerHTML='';
+  ds.rows.forEach(r=>{
+    const pct=Math.round((r.v/r.max)*100);
+    const col=ds.colorFn(r.v,r.max);
+    cont.innerHTML+=`<div class="bar-row"><span class="bar-year">${r.y}</span><div class="bar-track"><div class="bar-fill" style="width:0%;background:${col}" data-pct="${pct}"><span class="bar-val">${r.txt}</span></div></div></div>`;
+  });
+  requestAnimationFrame(()=>{document.querySelectorAll('.bar-fill').forEach(b=>{b.style.width=b.dataset.pct+'%';});});
+}
+function switchTab(idx,el){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderBars(idx);
+}
+renderBars(0);
+</script>
+</body>
+</html>
